@@ -1,0 +1,127 @@
+.movie-grid {
+  padding: 0 4% 3rem;
+}
+
+.movie-grid__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.movie-grid__container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.movie-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #181818;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.movie-card:hover {
+  transform: translateY(-12px);
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(229, 9, 20, 0.4);
+}
+
+.movie-card__poster {
+  position: relative;
+  overflow: hidden;
+}
+
+.movie-card__poster img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.movie-card:hover .movie-card__poster img {
+  transform: scale(1.05);
+}
+
+.movie-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.movie-card:hover .movie-card__overlay {
+  opacity: 1;
+}
+
+.movie-card__play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.8);
+  transition: transform 0.3s ease, background 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.movie-card:hover .movie-card__play {
+  transform: scale(1);
+}
+
+.movie-card__play:hover {
+  background: #e50914;
+  color: #fff;
+}
+
+.movie-card__info {
+  padding: 0.85rem;
+}
+
+.movie-card__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card__rating {
+  font-size: 0.8rem;
+  color: #46d369;
+}
+
+@media (max-width: 768px) {
+  .movie-grid__container {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .movie-card__poster img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-grid__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .movie-card__poster img {
+    height: 200px;
+  }
+}

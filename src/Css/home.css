@@ -1,0 +1,82 @@
+.home {
+  background-color: #141414;
+  min-height: 100vh;
+}
+
+.home__content {
+  position: relative;
+  margin-top: -6rem;
+  z-index: 5;
+  padding-bottom: 2rem;
+}
+
+.home__content--search {
+  margin-top: 5rem;
+  padding-top: 1rem;
+}
+
+.home__tabs {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0 4% 1.5rem;
+  flex-wrap: wrap;
+}
+
+.home__tab {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e5e5e5;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home__tab:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.home__tab--active {
+  background: #e50914;
+  color: #fff;
+}
+
+.home__tab--active:hover {
+  background: #f40612;
+}
+
+.home__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 4%;
+  color: #b3b3b3;
+}
+
+.home__error {
+  padding: 2rem 4%;
+  color: #e50914;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.home__error--muted {
+  color: #b3b3b3;
+}
+
+.home__spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #333;
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
